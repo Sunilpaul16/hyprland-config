@@ -8,7 +8,7 @@ are archived and disconnected; see [`../../UPSTREAM-MERGE.md`](../../UPSTREAM-ME
 |---|---|
 | `components/` | Independent custom QML and JavaScript implementations |
 | `integrations/` | Upstream QML with the hooks and remaining edits required to use those implementations |
-| `patches/` | Reviewable upstream changes grouped into eight active feature patches |
+| `patches/` | Reviewable upstream changes grouped into nine active feature patches |
 | `base/` | Original upstream files used for three-way conflict checks |
 | `manifest.json` | Baseline commit, source paths and feature ownership |
 
@@ -22,10 +22,15 @@ it does not automatically change the installed desktop.
 ## Active features
 
 The active manifest retains scratchpads/bar labels, manual Wi-Fi scanning,
-NightLight, Settings Escape, screenshot saving, shell file-watching preference
-the restored sidebar corner click, and the native wallpaper-picker shortcut. Their implementation sources and
+NightLight, window opacity, Settings Escape, screenshot saving, shell file-watching
+preference, the restored sidebar corner click, and the native wallpaper-picker shortcut.
+Their implementation sources and
 integration paths are recorded in `manifest.json`. Generated patches cover only
 these active features. The archived implementations have no runtime links.
+
+The Window opacity slider in Settings → Wallpaper & style adjusts non-fullscreen
+app windows from 0–100% and saves `windowOpacity` in `caelestia/hypr-vars.lua`.
+100% is fully opaque; Kitty keeps its own background transparency setting.
 
 Native wallpaper playback, previews, game mode and sidebar interactions now use
 upstream source. Standalone shortcuts/preferences remain in `../standalone/`.

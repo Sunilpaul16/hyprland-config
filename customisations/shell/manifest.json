@@ -128,6 +128,18 @@
       "added": false,
       "source": "integrations/modules/drawers/Regions.qml",
       "feature": "sidebar-corner"
+    },
+    {
+      "path": "custom/WindowOpacity.qml",
+      "added": true,
+      "source": "components/WindowOpacity.qml",
+      "feature": "window-opacity"
+    },
+    {
+      "path": "modules/nexus/pages/WallpaperAndStyle.qml",
+      "added": false,
+      "source": "integrations/modules/nexus/pages/WallpaperAndStyle.qml",
+      "feature": "window-opacity"
     }
   ]
 }
