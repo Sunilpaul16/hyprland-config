@@ -5,7 +5,7 @@
 local M = {}
 
 M.terminal    = "kitty"
-M.fileManager = "nautilus"
+M.fileManager = "nautilus --new-window"
 M.browser    = "google-chrome-stable"
 M.codeEditor      = "code"
 
