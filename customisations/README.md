@@ -21,11 +21,13 @@ night light, settings, screenshots and shell settings. Old wallpaper and sidebar
 patches are archived. Their implementation
 sources and upstream integration points are listed in `shell/manifest.json`.
 
-The source and live laptop now use upstream `5cbf60e7`. Overlapping personal wallpaper,
+The source and live laptop use upstream `ef5f7656` as of 2026-12-10. The
+scratchpad port and matching native modules passed source and live IPC checks.
+Overlapping personal wallpaper,
 game-mode and sidebar implementations are preserved in the archive with their
 links removed. See [`../UPSTREAM-MERGE.md`](../UPSTREAM-MERGE.md) for accepted
 changes and runtime requirements. See the [native upgrade report](NATIVE-UPGRADE-REPORT.md)
-for the active runtime, test results and rollback backup. The historical report
+for the previous runtime, test results and rollback backup. The historical report
 below refers to the previous configuration.
 
 The previous reorganised configuration was activated on 2026-11-09.

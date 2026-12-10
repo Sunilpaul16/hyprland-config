@@ -64,7 +64,8 @@ def main():
         wait_for(lambda: video_open(source), "Native player did not open the video")
         print("PASS native video player opened the selected wallpaper", flush=True)
         maps = (Path("/proc") / str(pid()) / "maps").read_text()
-        expected = str(HOME / ".local/share/caelestia/runtime/5cbf60e7")
+        specification = json.loads(LAUNCHER.with_name("runtime.json").read_text())
+        expected = str(HOME / ".local/share/caelestia/runtime" / specification["shell_commit"][:8])
         assert expected in maps
         assert "/usr/lib/qt6/qml/Caelestia/" not in maps
         print("PASS shell uses private Caelestia modules without mixing system modules", flush=True)

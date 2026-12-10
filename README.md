@@ -1,11 +1,11 @@
 # Caelestia laptop setup
 
-The accepted upstream shell is live as of 2026-11-10. See the
-[native upgrade report](customisations/NATIVE-UPGRADE-REPORT.md) for its private
-runtime, validation and rollback backup. The full installer was not used for
-this targeted upgrade.
+Upstream shell `ef5f7656` is live as of 2026-12-10, with personal scratchpad
+behaviour ported to Hyprland 0.57. See [UPSTREAM-MERGE.md](UPSTREAM-MERGE.md)
+for verification, the private runtime and rollback backup. The full dotfiles
+installer was not used for this targeted update.
 
-Current Arch Linux laptop configuration, saved on the `laptop-caelestia` branch.
+Current Arch Linux laptop configuration, saved on the `dotfiles-laptop` branch.
 This branch replaces the previous custom shell with Caelestia while keeping
 personal Kitty, Zsh, keyboard shortcuts and touchpad gestures.
 
@@ -35,7 +35,7 @@ wallpapers and compiled plugins are not bundled.
 ## Included
 
 - Hyprland Lua configuration: eDP-1, 2560×1600 at 60 Hz, scale 1.25, GB keyboard.
-- Caelestia shell source at `5cbf60e7`, with retained personal QML hooks and its upstream license.
+- Caelestia shell source at `ef5f7656`, with retained personal QML hooks and its upstream license.
 - Japanese and simplified/traditional Chinese font fallback using Noto CJK fonts.
 - App names in the bar; populated special workspaces labelled as scratchpads.
 - Manual Wi-Fi scan buttons; routine network updates use cached results.
@@ -56,8 +56,9 @@ wallpapers and compiled plugins are not bundled.
 - Two-finger sideways swipes in Files navigate folder history: right goes back,
   left goes forward, after lifting fingers. InputActions handles these gestures.
 
-The vendored shell is the accepted upstream source at `5cbf60e7` with retained personal hooks. Compiled
-Caelestia plugins and Quickshell are supplied by system packages, not this repo.
+The vendored shell uses upstream `ef5f7656` with retained personal hooks. It needs
+matching compiled Caelestia modules; the configured runtime is separate from
+system packages. Quickshell is supplied by the system package.
 Standalone personal files live in [`customisations/standalone/`](customisations/standalone/README.md).
 Their original repository paths are relative links; the installer follows them
 and installs regular files at the existing configuration paths.
@@ -105,7 +106,7 @@ An existing desktop setup should be backed up before restoring.
 4. Clone and restore the files:
 
    ```sh
-   git clone --branch laptop-caelestia https://github.com/Sunilpaul16/hyprland-config.git
+   git clone --branch dotfiles-laptop https://github.com/Sunilpaul16/hyprland-config.git
    cd hyprland-config
    # On a desktop, adapt the files described below before running the installer.
    python3 install.py

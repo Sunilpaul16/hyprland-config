@@ -1,4 +1,60 @@
-# Accepted upstream shell changes
+# Active upstream update — 2026-12-10
+
+The checkout now uses shell `ef5f76563998a05d7a5dd3106975829b06e84af0`,
+26 commits beyond the previous baseline. The shell and runtime selector were
+activated on 2026-12-10 using matching private modules under
+`~/.local/share/caelestia/runtime/ef5f7656`. The existing CLI was retained and the
+full dotfiles installer was not run.
+
+## Retained scratchpad behaviour
+
+Workspace detection uses the new type/address fields and upstream Lua escaping.
+Last-used names and empty-slot history remain independent of workspace objects,
+so empty scratchpads stay reachable. Next/previous cycling, creating a new slot
+past the end, open/toggle IPC commands, directional animations and bar labels
+are retained. An empty scratchpad does not display the underlying app's name.
+The baseline copies, integration sources and nine feature patches were updated
+together. All 23 manifest entries now check cleanly.
+
+The remaining upstream changes include Hyprland 0.57 support, lock restoration,
+generic face authentication, Bluetooth pairing fixes, image cache fixes, idle
+inhibition and utilities/sidebar fixes. No legacy Howdy keys are set in the
+tracked shell preferences. CLI `cd85cd7b` is retained because later CLI commits
+only change Nix dependency inputs.
+
+## Verification and rollback
+
+- 24 Python tests, 35 Lua shortcut/gesture checks and 48 JavaScript/Lua checks pass.
+- All 304 checkout shell files match the generated shell, including custom links.
+- Native modules built successfully from `ef5f7656`.
+- All 288 QML files compile against those modules and installed Quickshell.
+- Live IPC checks passed for populated scratchpad next/previous, new empty-slot
+  creation, hide/reopen, empty-slot history and sidebar/utilities open/close.
+- Original workspace/focus were restored and temporary test history was cleared
+  by restarting the shell. One instance loads the matching private modules, with
+  no system Caelestia module mixing, QML startup errors or Hyprland config errors.
+- Reboot/login succeeded on kernel `7.3.8-arch1-1`; the Yoga Pro Mouse is
+  connected and registered as a Hyprland input device. The earlier HID failure
+  followed a kernel upgrade while `7.3.7` was still running; reboot resolved it.
+- Remaining cosmetic warnings concern missing battery/mouse icons and `~/.face`.
+- Shell/monitor JSON preferences are unchanged. Physical gestures, locking,
+  authentication and suspend/resume remain untested on the new shell.
+- FFmpeg emits the previously observed missing NVIDIA VDPAU backend warning;
+  hardware decoding efficiency was not tested.
+
+Build artifacts and activation evidence are in `/home/spaul16/Projects/caelestia-update-ef5f7656/`:
+`runtime/`, `shell/`, `runtime.json`, build/check logs, `activation.json` and
+`live-checks.json`. The refreshed rollback backup is
+`rollback-20261210-225858/`, containing the previous shell and runtime selector.
+The previous `5cbf60e7` installed runtime remains available. To roll back, stop
+Caelestia, restore that backup’s `shell/` to `~/.config/quickshell/caelestia` and
+`runtime.json` to `~/.config/caelestia/runtime.json`, then run
+`python3 ~/.config/caelestia/runtime.py caelestia shell -d`.
+
+## Previous accepted update — 2026-11-10
+
+The following records the previous deployment and its validation, not the
+December update.
 
 The update branch accepts upstream shell commit
 `5cbf60e7c6dbdd2b94faa5444435b8d9cac7bd46`. All four source conflicts are

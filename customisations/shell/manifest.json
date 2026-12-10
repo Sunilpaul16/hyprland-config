@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/caelestia-dots/shell.git",
-  "base_ref": "5cbf60e7",
-  "base_commit": "5cbf60e7c6dbdd2b94faa5444435b8d9cac7bd46",
+  "base_ref": "ef5f7656",
+  "base_commit": "ef5f76563998a05d7a5dd3106975829b06e84af0",
   "files": [
     {
       "path": "daemons/Shortcuts.qml",

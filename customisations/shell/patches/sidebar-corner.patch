@@ -47,7 +47,7 @@ diff --git a/modules/drawers/ContentWindow.qml b/modules/drawers/ContentWindow.q
  import QtQuick.Controls
  import QtQuick.Effects
  import Quickshell
-@@ -311,6 +312,11 @@
+@@ -306,6 +307,11 @@
          }
      }
  

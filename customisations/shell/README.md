@@ -1,7 +1,7 @@
 # Personal Caelestia shell features
 
 This folder is the source of the personal shell changes. The recorded upstream
-baseline is **5cbf60e7**. Overlapping wallpaper/game-mode/sidebar implementations
+baseline is **ef5f7656** (activated 2026-12-10). Overlapping wallpaper/game-mode/sidebar implementations
 are archived and disconnected; see [`../../UPSTREAM-MERGE.md`](../../UPSTREAM-MERGE.md).
 
 | Folder | Purpose |

@@ -14,15 +14,12 @@ Singleton {
 
     readonly property var toplevels: Hyprland.toplevels
     readonly property var workspaces: Hyprland.workspaces
-    readonly property var populatedSpecialWorkspaces: scratchpads.populatedSpecialWorkspaces
-
     readonly property var monitors: Hyprland.monitors
-    readonly property bool usingLua: Hyprland.usingLua
 
-    readonly property HyprlandToplevel activeToplevel: scratchpads.activeToplevel
     readonly property HyprlandWorkspace focusedWorkspace: Hyprland.focusedWorkspace
     readonly property HyprlandMonitor focusedMonitor: Hyprland.focusedMonitor
-    readonly property int activeWsId: focusedWorkspace?.id ?? 1
+    readonly property int activeWsNumber: Math.max(0, Number(focusedWorkspace?.address) || 0)
+    readonly property HyprlandToplevel activeToplevel: scratchpads.activeToplevel
 
     readonly property HyprKeyboard keyboard: extras.devices.keyboards.find(kb => kb.main) ?? null
     readonly property bool capsLock: keyboard?.capsLock ?? false
@@ -36,7 +33,10 @@ Singleton {
     readonly property alias options: extras.options
     readonly property alias devices: extras.devices
 
+    readonly property HyprlandWorkspace focusedSpecialWorkspace: specialWorkspaceFor(focusedMonitor)
     property alias lastSpecialWorkspace: scratchpads.lastSpecialWorkspace
+    readonly property string focusedSpecialWorkspaceName: scratchpads.activeSpecialName
+    readonly property var populatedSpecialWorkspaces: scratchpads.populatedSpecialWorkspaces
     readonly property var scratchpadNames: scratchpads.scratchpadNames
 
     signal configReloaded
@@ -45,12 +45,29 @@ Singleton {
         Hyprland.dispatch(request);
     }
 
+    function workspaceByAddress(ws: string): HyprlandWorkspace {
+        return ws ? workspaces.values.find(w => w.address === ws) ?? null : null;
+    }
+
+    function isSpecialWorkspace(ws: HyprlandWorkspace): bool {
+        return ws?.lastIpcObject.type === "special";
+    }
+
+    function specialWorkspaceFor(mon: HyprlandMonitor): HyprlandWorkspace {
+        return workspaceByAddress(mon?.lastIpcObject.specialWorkspace?.address ?? "");
+    }
+
+    // Defensive escaping since Hyprland doesn't perform sanitization
+    function luaString(value: string): string {
+        return '"' + value.replace(/[\x00-\x1f\\"]/g, c => "\\" + c.charCodeAt(0).toString().padStart(3, "0")) + '"';
+    }
+
     function focusWorkspace(ws: var): void {
-        dispatch(usingLua ? `hl.dsp.focus({ workspace = "${ws}" })` : `workspace ${ws}`);
+        dispatch(`hl.dsp.focus({ workspace = ${luaString(String(ws))} })`);
     }
 
     function toggleSpecial(name: string): void {
-        dispatch(usingLua ? `hl.dsp.workspace.toggle_special("${name}")` : `togglespecialworkspace ${name}`);
+        dispatch(`hl.dsp.workspace.toggle_special(${luaString(trimWsName(name))})`);
     }
 
     Custom.Scratchpads {
@@ -70,10 +87,6 @@ Singleton {
         scratchpads.cycleSpecialWorkspace(direction);
     }
 
-    function monitorNames(): list<string> {
-        return monitors.values.map(e => e.name);
-    }
-
     function monitorFor(screen: ShellScreen): HyprlandMonitor {
         return Hyprland.monitorFor(screen);
     }
@@ -82,8 +95,8 @@ Singleton {
         return name.startsWith("special:") ? name.slice("special:".length) : name;
     }
 
-    function toplevelsForWs(ws: int, ignoredTags = []): list<HyprlandToplevel> {
-        return toplevels.values.filter(t => t.workspace && t.workspace.id === ws && !isToplevelIgnored(t, ignoredTags));
+    function toplevelsForWs(ws: string, ignoredTags = []): list<HyprlandToplevel> {
+        return ws ? toplevels.values.filter(t => t.workspace?.address === ws && !isToplevelIgnored(t, ignoredTags)) : [];
     }
 
     function isToplevelIgnored(toplevel: HyprlandToplevel, ignoredTags = []): bool {
@@ -95,14 +108,13 @@ Singleton {
     }
 
     function reloadDynamicConfs(): void {
-        if (usingLua) {
-            extras.batchMessage(['eval hl.bind("Caps_Lock", hl.dsp.global("caelestia:refreshDevices"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind("Num_Lock", hl.dsp.global("caelestia:refreshDevices"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind("code:66", hl.dsp.global("caelestia:refreshDevices"), { locked = true, non_consuming = true, ignore_mods = true, release = true })']);
-        } else {
-            extras.batchMessage(["keyword bindlni ,Caps_Lock,global,caelestia:refreshDevices", "keyword bindlni ,Num_Lock,global,caelestia:refreshDevices", "keyword bindlni ,code:66,global,caelestia:refreshDevices"]);
-        }
+        extras.batchMessage(['eval hl.bind("Caps_Lock", hl.dsp.global("caelestia:refreshDevices"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind("Num_Lock", hl.dsp.global("caelestia:refreshDevices"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind("code:66", hl.dsp.global("caelestia:refreshDevices"), { locked = true, non_consuming = true, ignore_mods = true, release = true })']);
     }
 
-    onUsingLuaChanged: reloadDynamicConfs()
+    onFocusedSpecialWorkspaceNameChanged: {
+        if (focusedSpecialWorkspaceName)
+            lastSpecialWorkspace = focusedSpecialWorkspaceName;
+    }
     Component.onCompleted: reloadDynamicConfs()
 
     Connections {
@@ -130,18 +142,6 @@ Singleton {
         }
 
         target: Hyprland
-    }
-
-    Connections {
-        function onLastIpcObjectChanged(): void {
-            const specialName = root.focusedMonitor.lastIpcObject.specialWorkspace.name;
-
-            if (specialName && specialName.startsWith("special:")) {
-                root.lastSpecialWorkspace = specialName;
-            }
-        }
-
-        target: root.focusedMonitor
     }
 
     FileView {
@@ -212,7 +212,5 @@ Singleton {
 
     HyprExtras {
         id: extras
-
-        usingLua: Hyprland.usingLua
     }
 }
