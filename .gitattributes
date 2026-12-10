@@ -1,2 +1,1 @@
-customs/patches/*.patch -whitespace
-quickshell/caelestia/** -whitespace
+customisations/**/*.patch -whitespace

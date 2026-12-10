@@ -36,17 +36,17 @@ local function check(condition, label)
     assert(condition, label)
     checks = checks + 1
 end
-check(binds["SUPER + T"].action.args:match("animated%-wallpaper.py picker"), "wallpaper picker")
-check(binds["SUPER + SHIFT + T"].action.args:match("animated%-wallpaper.py random"), "random wallpaper")
+check(binds["SUPER + T"].action.args=="qs -c caelestia ipc call launcher wallpaper", "native wallpaper picker")
+check(binds["SUPER + SHIFT + T"].action.args=="python3 ~/.config/caelestia/runtime.py caelestia wallpaper -r", "native random wallpaper")
 check(binds["SUPER + mouse_down"].action.args.workspace == "+1", "next workspace includes empty")
 check(binds["SUPER + mouse_up"].action.args.workspace == "-1", "previous workspace includes empty")
 check(binds["Print"].action.args == "python3 ~/.config/caelestia/screenshot-save.py", "Print full capture")
 check(binds["SHIFT + Print"].action.args == "caelestia screenshot -r", "Shift Print region")
 check(binds["SUPER + SHIFT + S"].action.args == "python3 ~/.config/caelestia/screenshot-save.py", "restored full screenshot shortcut")
 check(binds["SUPER + CTRL + SHIFT + S"].action.args == "caelestia screenshot -r", "restored region shortcut")
-check(binds["SUPER + SHIFT + F23"] ~= nil, "Copilot toggle exists")
-check(binds["SUPER + CTRL + SHIFT + F23"] == nil, "removed Ctrl Copilot")
-local move = binds["SUPER + SHIFT + MOD5 + F23"].action
+check(binds["SUPER + SHIFT + code:201"] ~= nil, "Copilot toggle exists")
+check(binds["SUPER + CTRL + SHIFT + code:201"] == nil, "removed Ctrl Copilot")
+local move = binds["SUPER + SHIFT + MOD5 + code:201"].action
 move();check(#dispatches == 0, "Copilot safely handles no active window")
 active_window = {workspace={id=2,name="2"}};move()
 check(dispatches[#dispatches].args.workspace == "special:magic", "move normal window to scratchpad")
@@ -71,3 +71,16 @@ gestures['4:left'].action();check(dispatches[#dispatches].args:match('next$'),'s
 gestures['4:right'].action();check(dispatches[#dispatches].args:match('previous$'),'scratchpad previous')
 for n=1,10 do check(binds['SUPER + '..(n%10)].action.args.workspace==n,'direct workspace '..n) end
 print(checks .. ' shortcut and gesture checks passed')
+check(binds["SUPER + SUPER_R"].action.args == "qs -c caelestia ipc call hypr toggleLastSpecialWorkspace", "desktop right Win scratchpad")
+check(binds["SUPER + Return"].action.args == "kitty", "desktop terminal alias")
+check(binds["SUPER + Print"].action.args == "caelestia screenshot -r", "desktop region screenshot alias")
+local desktop_move = binds["ALT + ALT_R"].action
+active_window = nil
+desktop_move()
+active_window = {workspace={id=1,name="1"}}
+desktop_move()
+check(dispatches[#dispatches].args.workspace == "special:magic", "desktop right Alt moves to scratchpad")
+active_window = {workspace={id=-1,name="special:magic"}}
+desktop_move()
+check(dispatches[#dispatches].args.workspace == "e+0", "desktop right Alt restores window")
+print("5 desktop shortcut checks passed")

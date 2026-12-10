@@ -1,0 +1,1 @@
+../../../customisations/standalone/quickshell/caelestia/services/NightLight.qml

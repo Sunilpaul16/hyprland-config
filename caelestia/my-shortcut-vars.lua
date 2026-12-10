@@ -1,0 +1,1 @@
+../customisations/standalone/caelestia/my-shortcut-vars.lua

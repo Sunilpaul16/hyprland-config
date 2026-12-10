@@ -1,0 +1,46 @@
+{
+  "files": [
+    "inputactions/config.yaml",
+    "inputactions/71-inputactions-touchpad.rules",
+    "hypr/hyprsunset.conf",
+    "hypr/hypridle.conf",
+    "hypr/hyprlock.conf",
+    "caelestia/hypr-vars.lua",
+    "caelestia/runtime.py",
+    "caelestia/my-gestures.lua",
+    "caelestia/shell.json",
+    "caelestia/runtime.json",
+    "caelestia/load-files-gestures.py",
+    "caelestia/toggle-bar.py",
+    "caelestia/my-shortcuts.lua",
+    "caelestia/my-shortcut-vars.lua",
+    "caelestia/hypr-user.lua",
+    "caelestia/gtk4-colours.py",
+    "caelestia/screenshot-save.py",
+    "caelestia/cli.json",
+    "kitty/theme.conf",
+    "bin/caelestia",
+    "caelestia/templates/hyprlock-colors.conf",
+    "caelestia/templates/kitty.conf",
+    "caelestia/monitors/DP-3/shell.json",
+    "caelestia/monitors/DP-2/shell.json",
+    "hypr/hyprland/execs.lua",
+    "hypr/hyprlock/check-capslock.sh",
+    "quickshell/caelestia-cheatsheet/refresh.py",
+    "quickshell/caelestia-cheatsheet/shell.qml",
+    "quickshell/caelestia-cheatsheet/Anim.qml",
+    "quickshell/caelestia-cheatsheet/toggle",
+    "quickshell/caelestia/services/NightLight.qml",
+    "bin/qs"
+  ],
+  "manual_install": [
+    "inputactions/71-inputactions-touchpad.rules"
+  ],
+  "destinations": {
+    "bin/caelestia": ".local/bin/caelestia",
+    "bin/qs": ".local/bin/qs"
+  },
+  "service_masks": [
+    "dunst.service"
+  ]
+}

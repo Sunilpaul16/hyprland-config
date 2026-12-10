@@ -1,0 +1,1 @@
+../../customisations/standalone/hypr/hyprlock/check-capslock.sh

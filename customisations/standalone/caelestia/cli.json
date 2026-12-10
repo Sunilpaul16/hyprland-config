@@ -1,0 +1,13 @@
+{
+    "theme": {
+        "postHook": "python3 \"$HOME/.config/caelestia/gtk4-colours.py\""
+    },
+    "record": {
+        "extraArgs": [
+            "-fallback-cpu-encoding",
+            "yes",
+            "-s",
+            "3840x2160"
+        ]
+    }
+}

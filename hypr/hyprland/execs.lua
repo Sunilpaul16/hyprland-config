@@ -1,0 +1,1 @@
+../../customisations/standalone/hypr/hyprland/execs.lua
