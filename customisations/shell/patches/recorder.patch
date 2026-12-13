@@ -1,0 +1,38 @@
+diff --git a/modules/utilities/cards/Record.qml b/modules/utilities/cards/Record.qml
+--- a/modules/utilities/cards/Record.qml
++++ b/modules/utilities/cards/Record.qml
+@@ -15,7 +15,7 @@
+ 
+     required property var props
+     required property ScreenState screenState
+-    readonly property real nonAnimHeight: btnLayout.implicitHeight + listOrControls.implicitHeight + layout.spacing + layout.anchors.margins * 2
++    readonly property real nonAnimHeight: btnLayout.implicitHeight + listOrControls.implicitHeight + (Recorder.running ? layout.spacing : 0) + layout.anchors.margins * 2
+ 
+     implicitHeight: layout.implicitHeight + layout.anchors.margins * 2
+ 
+@@ -123,7 +123,8 @@
+             asynchronous: true
+             Layout.fillWidth: true
+             Layout.preferredHeight: implicitHeight
+-            sourceComponent: running ? recordingControls : recordingList
++            visible: running
++            sourceComponent: running ? recordingControls : null
+             clip: Layout.preferredHeight < implicitHeight
+ 
+             Behavior on Layout.preferredHeight {
+@@ -172,15 +173,6 @@
+     }
+ 
+     Component {
+-        id: recordingList
+-
+-        RecordingList {
+-            props: root.props
+-            screenState: root.screenState
+-        }
+-    }
+-
+-    Component {
+         id: recordingControls
+ 
+         RowLayout {

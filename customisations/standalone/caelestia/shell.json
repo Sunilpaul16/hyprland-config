@@ -122,5 +122,10 @@
         "audioIncrement": 0.1,
         "clockFormat": "TwelveHour",
         "visualiserBars": 60
+    },
+    "utilities": {
+        "toasts": {
+            "capsLockChanged": false
+        }
     }
 }

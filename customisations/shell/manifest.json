@@ -140,6 +140,12 @@
       "added": false,
       "source": "integrations/modules/nexus/pages/WallpaperAndStyle.qml",
       "feature": "window-opacity"
+    },
+    {
+      "path": "modules/utilities/cards/Record.qml",
+      "added": false,
+      "feature": "recorder",
+      "source": "integrations/modules/utilities/cards/Record.qml"
     }
   ]
 }
