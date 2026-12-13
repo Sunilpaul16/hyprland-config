@@ -63,6 +63,9 @@
             "occupiedBg": false,
             "showWindowsOnSpecialWorkspaces": false,
             "shown": 4
+        },
+        "scrollActions": {
+            "brightness": false
         }
     },
     "dashboard": {

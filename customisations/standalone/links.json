@@ -31,7 +31,8 @@
     "quickshell/caelestia-cheatsheet/Anim.qml",
     "quickshell/caelestia-cheatsheet/toggle",
     "quickshell/caelestia/services/NightLight.qml",
-    "bin/qs"
+    "bin/qs",
+    "ddcutil/ddcutilrc"
   ],
   "manual_install": [
     "inputactions/71-inputactions-touchpad.rules"

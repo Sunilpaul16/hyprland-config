@@ -1,0 +1,2 @@
+[ddcutil]
+options: --disable-dynamic-sleep --sleep-multiplier 4

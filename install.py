@@ -41,6 +41,7 @@ def main():
     for name in ('gtk-3.0', 'gtk-4.0'):
         replace_file(repo / name / 'settings.ini', home / '.config' / name / 'settings.ini')
     replace_file(repo / 'inputactions/config.yaml', home / '.config/inputactions/config.yaml')
+    replace_file(repo / 'ddcutil/ddcutilrc', home / '.config/ddcutil/ddcutilrc')
     for name in ('caelestia', 'caelestia-cheatsheet'):
         replace_dir(repo / 'quickshell' / name, home / '.config/quickshell' / name)
     # Preserve any existing third-party Zsh installation and unrelated autostarts.

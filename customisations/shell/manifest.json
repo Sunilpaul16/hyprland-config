@@ -146,6 +146,12 @@
       "added": false,
       "feature": "recorder",
       "source": "integrations/modules/utilities/cards/Record.qml"
+    },
+    {
+      "path": "modules/utilities/cards/Toggles.qml",
+      "added": false,
+      "feature": "night-light",
+      "source": "integrations/modules/utilities/cards/Toggles.qml"
     }
   ]
 }
