@@ -1,12 +1,66 @@
+diff --git a/modules/areapicker/AreaPicker.qml b/modules/areapicker/AreaPicker.qml
+--- a/modules/areapicker/AreaPicker.qml
++++ b/modules/areapicker/AreaPicker.qml
+@@ -14,6 +14,7 @@
+         property bool freeze
+         property bool closing
+         property bool clipboardOnly
++        property bool editAfterCapture: true
+ 
+         Variants {
+             model: Screens.screens
+@@ -52,6 +53,15 @@
+             root.freeze = false;
+             root.closing = false;
+             root.clipboardOnly = false;
++            root.editAfterCapture = true;
++            root.activeAsync = true;
++        }
++
++        function openSave(): void {
++            root.freeze = false;
++            root.closing = false;
++            root.clipboardOnly = false;
++            root.editAfterCapture = false;
+             root.activeAsync = true;
+         }
+ 
+@@ -59,6 +69,7 @@
+             root.freeze = true;
+             root.closing = false;
+             root.clipboardOnly = false;
++            root.editAfterCapture = true;
+             root.activeAsync = true;
+         }
+ 
+@@ -88,6 +99,7 @@
+             root.freeze = false;
+             root.closing = false;
+             root.clipboardOnly = false;
++            root.editAfterCapture = true;
+             root.activeAsync = true;
+         }
+     }
+@@ -101,6 +113,7 @@
+             root.freeze = true;
+             root.closing = false;
+             root.clipboardOnly = false;
++            root.editAfterCapture = true;
+             root.activeAsync = true;
+         }
+     }
 diff --git a/modules/areapicker/Picker.qml b/modules/areapicker/Picker.qml
 --- a/modules/areapicker/Picker.qml
 +++ b/modules/areapicker/Picker.qml
-@@ -86,7 +86,7 @@
+@@ -86,7 +86,10 @@
                  Quickshell.execDetached(["sh", "-c", "wl-copy --type image/png < " + path]);
                  Quickshell.execDetached(["notify-send", "-a", "caelestia-cli", "-i", path, Tr.tr("Screenshot taken"), Tr.tr("Screenshot copied to clipboard")]);
              } else {
 -                Quickshell.execDetached(["swappy", "-f", path]);
-+                Quickshell.execDetached(["python3", Quickshell.env("HOME") + "/.config/caelestia/screenshot-save.py", "--file", path, "--edit"]);
++                const command = ["python3", Quickshell.env("HOME") + "/.config/caelestia/screenshot-save.py", "--file", path];
++                if (root.loader.editAfterCapture)
++                    command.push("--edit");
++                Quickshell.execDetached(command);
              }
              closeAnim.start();
          });

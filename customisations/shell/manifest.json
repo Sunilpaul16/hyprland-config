@@ -10,6 +10,12 @@
       "source": "integrations/daemons/Shortcuts.qml"
     },
     {
+      "path": "modules/areapicker/AreaPicker.qml",
+      "added": false,
+      "feature": "screenshots",
+      "source": "integrations/modules/areapicker/AreaPicker.qml"
+    },
+    {
       "path": "modules/areapicker/Picker.qml",
       "added": false,
       "feature": "screenshots",

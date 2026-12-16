@@ -203,7 +203,8 @@ a complete operating-system image.
 | Copilot | Toggle scratchpad |
 | AltGr + Copilot | Move app into/out of scratchpad |
 | Print / Super + Shift + S | Save focused-monitor screenshot and copy it |
-| Shift + Print / Super + Ctrl + Shift + S | Region screenshot, save/copy, then edit in Swappy |
+| Super + Print | Region screenshot, save and copy |
+| Super + Ctrl + Print / Super + Ctrl + Shift + S | Region screenshot, save/copy, then edit in Swappy |
 | Super + Alt + R | Toggle region recording |
 | Super + Alt + Shift + R | Toggle fullscreen recording |
 | Super + L | Lock |

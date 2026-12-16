@@ -86,7 +86,10 @@ MouseArea {
                 Quickshell.execDetached(["sh", "-c", "wl-copy --type image/png < " + path]);
                 Quickshell.execDetached(["notify-send", "-a", "caelestia-cli", "-i", path, Tr.tr("Screenshot taken"), Tr.tr("Screenshot copied to clipboard")]);
             } else {
-                Quickshell.execDetached(["python3", Quickshell.env("HOME") + "/.config/caelestia/screenshot-save.py", "--file", path, "--edit"]);
+                const command = ["python3", Quickshell.env("HOME") + "/.config/caelestia/screenshot-save.py", "--file", path];
+                if (root.loader.editAfterCapture)
+                    command.push("--edit");
+                Quickshell.execDetached(command);
             }
             closeAnim.start();
         });

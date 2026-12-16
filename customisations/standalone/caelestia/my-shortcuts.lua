@@ -31,7 +31,6 @@ hl.bind(v.kbToggleBar, hl.dsp.exec_cmd("python3 ~/.config/caelestia/toggle-bar.p
 
 -- Screenshots
 hl.bind(v.kbScreenshotFull, hl.dsp.exec_cmd("python3 ~/.config/caelestia/screenshot-save.py"), { description = "Screenshot: fullscreen" })
-hl.bind(v.kbScreenshotRegion, hl.dsp.exec_cmd("caelestia screenshot -r"), { description = "Screenshot: region" })
 
 -- Screen recording
 hl.bind(v.kbRecordRegion, hl.dsp.exec_cmd("caelestia record -r"), { description = "Record: region (toggle)" })
@@ -115,8 +114,8 @@ hl.bind("SUPER + Return", hl.dsp.exec_cmd(v.terminal), { description = "App: ter
 hl.bind("SUPER + Escape", hl.dsp.exec_cmd("caelestia shell drawers toggle session"), { description = "System: session controls" })
 hl.bind("SUPER + O", hl.dsp.exec_cmd("caelestia shell drawers toggle utilities"), { description = "System: utilities" })
 hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/ocr"), { description = "Screenshot: OCR selection" })
-hl.bind("SUPER + Print", hl.dsp.exec_cmd("caelestia screenshot -r"), { description = "Screenshot: region (alternate)" })
-hl.bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot region --edit"), { description = "Screenshot: region and edit" })
+hl.bind("SUPER + Print", hl.dsp.exec_cmd("qs -c caelestia ipc call picker openSave"), { description = "Screenshot: region" })
+hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("qs -c caelestia ipc call picker open"), { description = "Screenshot: region and edit" })
 
 hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd("qs -c caelestia ipc call hypr toggleLastSpecialWorkspace"), { description = "Workspace: right Win toggles scratchpad" })
 hl.bind("ALT + ALT_R", function()

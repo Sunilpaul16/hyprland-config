@@ -41,7 +41,9 @@ check(binds["SUPER + SHIFT + T"].action.args=="python3 ~/.config/caelestia/runti
 check(binds["SUPER + mouse_down"].action.args.workspace == "+1", "next workspace includes empty")
 check(binds["SUPER + mouse_up"].action.args.workspace == "-1", "previous workspace includes empty")
 check(binds["Print"].action.args == "python3 ~/.config/caelestia/screenshot-save.py", "Print full capture")
-check(binds["SHIFT + Print"].action.args == "caelestia screenshot -r", "Shift Print region")
+check(binds["SHIFT + Print"] == nil, "removed Shift Print duplicate")
+check(binds["SUPER + SHIFT + Print"] == nil, "removed Super Shift Print duplicate")
+check(binds["SUPER + CTRL + Print"].action.args == "qs -c caelestia ipc call picker open", "region save copy and edit")
 check(binds["SUPER + SHIFT + S"].action.args == "python3 ~/.config/caelestia/screenshot-save.py", "restored full screenshot shortcut")
 check(binds["SUPER + CTRL + SHIFT + S"].action.args == "caelestia screenshot -r", "restored region shortcut")
 check(binds["SUPER + SHIFT + code:201"] ~= nil, "Copilot toggle exists")
@@ -73,7 +75,7 @@ for n=1,10 do check(binds['SUPER + '..(n%10)].action.args.workspace==n,'direct w
 print(checks .. ' shortcut and gesture checks passed')
 check(binds["SUPER + SUPER_R"].action.args == "qs -c caelestia ipc call hypr toggleLastSpecialWorkspace", "desktop right Win scratchpad")
 check(binds["SUPER + Return"].action.args == "kitty", "desktop terminal alias")
-check(binds["SUPER + Print"].action.args == "caelestia screenshot -r", "desktop region screenshot alias")
+check(binds["SUPER + Print"].action.args == "qs -c caelestia ipc call picker openSave", "region save and copy")
 local desktop_move = binds["ALT + ALT_R"].action
 active_window = nil
 desktop_move()
