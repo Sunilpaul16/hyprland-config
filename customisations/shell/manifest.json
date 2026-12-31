@@ -1,25 +1,13 @@
 {
   "repository": "https://github.com/caelestia-dots/shell.git",
-  "base_ref": "ef5f7656",
-  "base_commit": "ef5f76563998a05d7a5dd3106975829b06e84af0",
+  "base_ref": "30089ef7",
+  "base_commit": "30089ef7a068ed8e810dfe990715fd2bd4a6a44f",
   "files": [
     {
       "path": "daemons/Shortcuts.qml",
       "added": false,
       "feature": "wallpaper-shortcut",
       "source": "integrations/daemons/Shortcuts.qml"
-    },
-    {
-      "path": "modules/areapicker/AreaPicker.qml",
-      "added": false,
-      "feature": "screenshots",
-      "source": "integrations/modules/areapicker/AreaPicker.qml"
-    },
-    {
-      "path": "modules/areapicker/Picker.qml",
-      "added": false,
-      "feature": "screenshots",
-      "source": "integrations/modules/areapicker/Picker.qml"
     },
     {
       "path": "modules/bar/components/ActiveWindow.qml",
@@ -158,6 +146,72 @@
       "added": false,
       "feature": "night-light",
       "source": "integrations/modules/utilities/cards/Toggles.qml"
+    },
+    {
+      "path": "custom/ScreenshotPicker.qml",
+      "added": true,
+      "feature": "screenshots",
+      "source": "components/ScreenshotPicker.qml"
+    },
+    {
+      "path": "modules/nexus/pages/AppsPage.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/modules/nexus/pages/AppsPage.qml"
+    },
+    {
+      "path": "modules/nexus/pages/apps/AppInfo.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/modules/nexus/pages/apps/AppInfo.qml"
+    },
+    {
+      "path": "modules/nexus/pages/apps/AllApps.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/modules/nexus/pages/apps/AllApps.qml"
+    },
+    {
+      "path": "modules/launcher/items/AppItem.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/modules/launcher/items/AppItem.qml"
+    },
+    {
+      "path": "modules/bar/popouts/ActiveWindow.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/modules/bar/popouts/ActiveWindow.qml"
+    },
+    {
+      "path": "modules/bar/popouts/TrayMenu.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/modules/bar/popouts/TrayMenu.qml"
+    },
+    {
+      "path": "components/effects/ColouredIcon.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/components/effects/ColouredIcon.qml"
+    },
+    {
+      "path": "components/widgets/notifs/NotifActions.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/components/widgets/notifs/NotifActions.qml"
+    },
+    {
+      "path": "components/widgets/FadeImage.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/components/widgets/FadeImage.qml"
+    },
+    {
+      "path": "components/filedialog/FolderContents.qml",
+      "added": false,
+      "feature": "icon-loading",
+      "source": "integrations/components/filedialog/FolderContents.qml"
     }
   ]
 }

@@ -5,7 +5,7 @@ import Caelestia.Config
 import qs.services
 
 Scope {
-    IpcHandler {
+    InternalIpc.Handler {
         target: "launcher"
 
         function wallpaper(): void {

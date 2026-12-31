@@ -47,7 +47,7 @@ diff --git a/modules/drawers/ContentWindow.qml b/modules/drawers/ContentWindow.q
  import QtQuick.Controls
  import QtQuick.Effects
  import Quickshell
-@@ -306,6 +307,11 @@
+@@ -229,6 +230,11 @@
          }
      }
  
@@ -56,9 +56,9 @@ diff --git a/modules/drawers/ContentWindow.qml b/modules/drawers/ContentWindow.q
 +        enabled: !root.hasFullscreen && root.contentItem.Config.sidebar.enabled
 +    }
 +
-     ShellState.ComponentRef {
-         screen: root.screen
-         slot: "rootWindow"
+     InvertedCorners {
+         anchors.fill: parent
+         radius: Config.border.screenRounding * root.roundingScale
 diff --git a/modules/drawers/Regions.qml b/modules/drawers/Regions.qml
 --- a/modules/drawers/Regions.qml
 +++ b/modules/drawers/Regions.qml

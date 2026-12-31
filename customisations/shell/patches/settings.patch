@@ -8,9 +8,9 @@ diff --git a/modules/nexus/Nexus.qml b/modules/nexus/Nexus.qml
 +import qs.custom as Custom
  import Caelestia.Blobs
  import Caelestia.Config
- import qs.components
+ import Caelestia.Scheme
 @@ -19,6 +20,11 @@
-     property color blobColour: Colours.tPalette.m3surfaceContainerLow
+     property color blobColour: Colours.tPalette.surfaceContainerLow
  
      signal close
 +

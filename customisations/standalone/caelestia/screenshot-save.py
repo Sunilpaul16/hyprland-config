@@ -28,9 +28,21 @@ def save_capture(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path)
+    parser.add_argument("--region", action="store_true")
     parser.add_argument("--edit", action="store_true")
     args = parser.parse_args()
-    if args.file:
+    if args.file and args.region:
+        parser.error("--file and --region cannot be combined")
+    if args.region:
+        with tempfile.TemporaryDirectory(prefix="caelestia-capture-") as directory:
+            capture = Path(directory) / "capture.png"
+            result = subprocess.run([
+                "/usr/bin/caelestia", "screenshot", "region", "--save", str(capture), "--quiet",
+            ])
+            if result.returncode or not capture.is_file():
+                return
+            data = capture.read_bytes()
+    elif args.file:
         data = args.file.read_bytes()
     else:
         monitors = json.loads(subprocess.check_output(["hyprctl", "monitors", "-j"]))

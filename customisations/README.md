@@ -17,11 +17,13 @@ into `~/.config`, preserving the existing runtime paths.
 
 Start with `shell/patches/` when comparing an upstream feature with our version.
 The active patches cover the wallpaper shortcut, scratchpads/bar, network,
-night light, settings, screenshots and shell settings. Old wallpaper and sidebar
-patches are archived. Their implementation
+night light, settings, screenshots, shell settings, window opacity, recording
+controls, sidebar corner click and icon loading. Old wallpaper and sidebar
+implementations are archived. Their implementation
 sources and upstream integration points are listed in `shell/manifest.json`.
 
-The source and live laptop use upstream `ef5f7656` as of 2026-12-10. The
+The source and desktop now use upstream `30089ef7`, including the icon-loading
+fix. The previous desktop runtime uses `ef5f7656`. The
 scratchpad port and matching native modules passed source and live IPC checks.
 Overlapping personal wallpaper,
 game-mode and sidebar implementations are preserved in the archive with their

@@ -9,7 +9,7 @@ new file mode 100644
 +import Quickshell
 +import Quickshell.Io
 +import Caelestia.I18n
-+import Caelestia.Services
++import Caelestia
 +import qs.modules.nexus.common
 +
 +SliderRow {
@@ -75,9 +75,9 @@ diff --git a/modules/nexus/pages/WallpaperAndStyle.qml b/modules/nexus/pages/Wal
 --- a/modules/nexus/pages/WallpaperAndStyle.qml
 +++ b/modules/nexus/pages/WallpaperAndStyle.qml
 @@ -9,6 +9,7 @@
+ import qs.components
  import qs.components.controls
  import qs.components.widgets
- import qs.services
 +import qs.custom as Custom
  import qs.modules.nexus.common
  

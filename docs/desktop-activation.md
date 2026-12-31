@@ -55,4 +55,21 @@ including fallback modes. Reapplying 144 Hz, trying 120 Hz and stopping the shel
 did not recover it. Disabling DP-2 through `hl.monitor`, then enabling it with
 its original mode/layout recovered capture. The shell was restarted and the
 resulting 1440×2560 screenshot showed the terminal at normal scale. The boot-time
-trigger remains unconfirmed; no persistent workaround was added.
+trigger remained unconfirmed at that audit; no persistent workaround was added then.
+
+The same failure recurred on 2026-12-31 with Hyprland 0.57.2, Aquamarine
+0.16.0 and NVIDIA 580.196.11. DP-2 reported the correct mode, scale and transform,
+but repeated atomic commit failures coincided with roughly 99% Hyprland CPU.
+Disabling DP-2 and re-enabling it with `disabled = false` restored rendering;
+CPU measured 11% over five seconds, with no new compositor log entries, and a
+temporary capture completed at 1440×2560. The user confirmed recovery.
+
+Upstream [discussion #16720](https://github.com/hyprwm/Hyprland/discussions/16720)
+reports the same symptoms on 0.57.2 and successful cold boots with
+`supports_hdr = -1` set before startup. The affected DP-2 rule now includes that
+setting, retaining its original mode and layout. Automatic HDR was already off;
+this additionally disables advertised HDR support for that output. This is a
+targeted mitigation for the suspected HDR metadata path, not confirmation of
+the exact rejected DRM property on this machine. The upstream metadata fix is
+[Aquamarine PR #477](https://github.com/hyprwm/aquamarine/pull/477).
+Prevention across a fresh login or reboot remains to be verified.

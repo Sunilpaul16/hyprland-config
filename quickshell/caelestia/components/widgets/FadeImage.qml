@@ -1,0 +1,1 @@
+../../../../customisations/shell/integrations/components/widgets/FadeImage.qml

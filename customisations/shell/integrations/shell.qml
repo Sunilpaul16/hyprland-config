@@ -7,8 +7,8 @@
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.State
 import qs.services
-import qs.modules.areapicker
 import qs.modules.background
 import qs.modules.drawers
 import qs.modules.lock
@@ -20,11 +20,13 @@ ShellRoot {
     settings.watchFiles: false
 
     Component.onCompleted: {
+        RuntimeState.inhibitIdle = true;
         // Force certain singletons to load on shell init instead of lazily
         NightLight;
         Notifs;
         Players;
         Brightness;
+        LibConfig;
         Weather.reload();
 
         if (GlobalConfig.utilities.vpn.enabled)
@@ -44,12 +46,17 @@ ShellRoot {
     // Modules
     Background {}
     Drawers {}
-    AreaPicker {}
-    Lock {}
+
+    Loader {
+        active: Config.lock.enabled
+        sourceComponent: Lock {}
+    }
 
     // Daemons
     Shortcuts {}
+    IpcReceiver {}
     BatteryMonitor {}
+    BlurController {}
     GameMode {}
     IdleInhibit {}
     IdleMonitors {}

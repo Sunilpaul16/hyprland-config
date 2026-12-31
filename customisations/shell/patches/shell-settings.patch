@@ -1,7 +1,15 @@
 diff --git a/shell.qml b/shell.qml
 --- a/shell.qml
 +++ b/shell.qml
-@@ -17,10 +17,11 @@
+@@ -7,6 +7,7 @@
+ import QtQuick
+ import Quickshell
+ import Caelestia.Config
++import Caelestia.State
+ import qs.services
+ import qs.modules.background
+ import qs.modules.drawers
+@@ -16,10 +17,12 @@
  ShellRoot {
      id: root
  
@@ -9,6 +17,7 @@ diff --git a/shell.qml b/shell.qml
 +    settings.watchFiles: false
  
      Component.onCompleted: {
++        RuntimeState.inhibitIdle = true;
          // Force certain singletons to load on shell init instead of lazily
 +        NightLight;
          Notifs;

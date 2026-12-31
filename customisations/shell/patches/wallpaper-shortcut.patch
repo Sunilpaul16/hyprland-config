@@ -5,15 +5,16 @@ diff --git a/daemons/Shortcuts.qml b/daemons/Shortcuts.qml
  import QtQuick
 +import qs.custom as Custom
  import Quickshell
- import Quickshell.Io
  import Caelestia
-@@ -109,6 +110,8 @@
+ import Caelestia.Config
+@@ -112,6 +113,9 @@
          }
      }
  
 +    Custom.WallpaperLauncher {}
++    Custom.ScreenshotPicker {}
 +
-     IpcHandler {
+     InternalIpc.Handler {
          function toggle(drawer: string): void {
              if (list().split("\n").includes(drawer)) {
 diff --git a/custom/WallpaperLauncher.qml b/custom/WallpaperLauncher.qml
@@ -28,7 +29,7 @@ new file mode 100644
 +import qs.services
 +
 +Scope {
-+    IpcHandler {
++    InternalIpc.Handler {
 +        target: "launcher"
 +
 +        function wallpaper(): void {

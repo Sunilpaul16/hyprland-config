@@ -16,8 +16,8 @@ diff --git a/modules/nexus/pages/ServicesPage.qml b/modules/nexus/pages/Services
 +        }
 +
          ToggleRow {
-             text: Tr.tr("Smart colour scheme")
-             subtext: Tr.tr("Derive theme mode and variant from the wallpaper")
+             text: Tr.tr("Smart scheme mode")
+             subtext: Tr.tr("Pick light or dark mode based on the wallpaper")
 diff --git a/services/NightLight.qml b/services/NightLight.qml
 new file mode 100644
 --- /dev/null
@@ -119,7 +119,7 @@ new file mode 100644
 diff --git a/modules/utilities/cards/Toggles.qml b/modules/utilities/cards/Toggles.qml
 --- a/modules/utilities/cards/Toggles.qml
 +++ b/modules/utilities/cards/Toggles.qml
-@@ -33,7 +33,7 @@
+@@ -34,7 +34,7 @@
  
              seenIds.add(item.id);
              return true;
@@ -128,7 +128,7 @@ diff --git a/modules/utilities/cards/Toggles.qml b/modules/utilities/cards/Toggl
      }
      readonly property int splitIndex: Math.ceil(quickToggles.length / 2)
      readonly property bool needExtraRow: quickToggles.length > 6
-@@ -138,6 +138,15 @@
+@@ -139,6 +139,15 @@
                      }
                  }
                  DelegateChoice {

@@ -1,13 +1,15 @@
 # Caelestia desktop setup
 
 Desktop configuration aligned with `origin/dotfiles-laptop` at `74b6f80`.
-Shared shell source and features use upstream `ef5f7656`. Personal source lives
+Shared shell source and features use upstream `30089ef7`. Personal source lives
 under `customisations/`, with relative links at the runtime configuration paths.
 
-Activated on the PC on 2026-12-10 after building matching native modules and
-compiling all 288 shell QML files. The existing Qt 6.12.1 Quickshell build is
-reused inside the selected runtime. See `docs/desktop-activation.md` for
-verification and rollback information.
+The December 31 update is active, including the themed-icon loading fix. Install
+the validated update with `python3 scripts/update-shell.py --apply`. This backs
+up the live shell, preferences and state, preserves desktop settings, and prints
+a rollback command. Running the script without arguments checks the prepared
+files without installing. See `UPSTREAM-MERGE.md` for validation and build details.
+The previous December 10 desktop activation is recorded in `docs/desktop-activation.md`.
 See [desktop differences](docs/architecture.md) for the preserved hardware and
 keyboard settings, verification commands and installation limits.
 
@@ -36,7 +38,7 @@ wallpapers and compiled plugins are not bundled.
 ## Included
 
 - Hyprland Lua configuration: eDP-1, 2560×1600 at 60 Hz, scale 1.25, GB keyboard.
-- Caelestia shell source at `ef5f7656`, with retained personal QML hooks and its upstream license.
+- Caelestia shell source at `30089ef7`, with retained personal QML hooks and its upstream license.
 - Japanese and simplified/traditional Chinese font fallback using Noto CJK fonts.
 - App names in the bar; populated special workspaces labelled as scratchpads.
 - Manual Wi-Fi scan buttons; routine network updates use cached results.
@@ -57,9 +59,12 @@ wallpapers and compiled plugins are not bundled.
 - Two-finger sideways swipes in Files navigate folder history: right goes back,
   left goes forward, after lifting fingers. InputActions handles these gestures.
 
-The vendored shell uses upstream `ef5f7656` with retained personal hooks. It needs
+The vendored shell uses upstream `30089ef7` with retained personal hooks. It needs
 matching compiled Caelestia modules; the configured runtime is separate from
-system packages. Quickshell is supplied by the system package.
+system packages. The active runtime supplies a private Quickshell binary built
+against Qt 6.12.1; the system binary currently reports a Qt build mismatch.
+CLI 2.0 and `caelestia-lib` are supplied by system packages. See
+[`UPSTREAM-MERGE.md`](UPSTREAM-MERGE.md) for runtime preparation and validation.
 Standalone personal files live in [`customisations/standalone/`](customisations/standalone/README.md).
 Their original repository paths are relative links; the installer follows them
 and installs regular files at the existing configuration paths.

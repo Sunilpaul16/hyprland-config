@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.I18n
-import Caelestia.Services
+import Caelestia
 import qs.modules.nexus.common
 
 SliderRow {

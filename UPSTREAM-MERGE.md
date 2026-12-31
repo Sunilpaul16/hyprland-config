@@ -1,4 +1,60 @@
-# Active upstream update — 2026-12-10
+# Active upstream update — 2026-12-31
+
+Source baseline: `30089ef7a068ed8e810dfe990715fd2bd4a6a44f`, 52 commits beyond
+`ef5f7656`. The update was activated on the desktop on December 31.
+
+After reboot, two crashes occurred in `IconImageProvider::requestPixmap` through
+Qt's background image reader while the native colour analyser also requested
+themed icons. The `icon-loading` patch makes icon rendering synchronous across
+the shell and file dialog. Media previews retain background loading. All 304
+QML files compile and the 36 Python tests pass. The fixed shell starts and
+answers IPC; reboot remains untested after this fix. The ten changed live files
+are backed up under
+`~/.local/state/caelestia-config-backups/icon-loading-20261231-200428`.
+
+Retained features include the corner click, scratchpad history and labels,
+manual Wi-Fi scans, scheduled night light, window opacity, Settings Escape,
+wallpaper shortcut, compact recording controls, disabled source watching and
+the existing startup idle-inhibition preference. The old screenshot picker is
+archived. Its IPC names now invoke the new region picker and the existing save,
+clipboard and Swappy workflow. Standalone shortcuts and monitor settings are
+preserved at installation; the runtime adapter supports their old CLI syntax.
+
+Matching native modules were built from the clone at `../shell`. The existing
+private Quickshell binary matches Qt 6.12.1; the installed system Quickshell
+reports a Qt build mismatch and is not selected by the prepared runtime.
+CLI 2.0 and shared `caelestia-lib` remain supplied by system packages.
+
+Build artifacts and logs are under `build/update-30089ef7/`. To rebuild the native
+modules with the existing matching Quickshell binary in `runtime/bin/qs`:
+
+```sh
+cmake -S ../shell -B build/update-30089ef7/native-build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX="$PWD/build/update-30089ef7/runtime" \
+  -DENABLE_MODULES=plugin -DINSTALL_QMLDIR=qml
+cmake --build build/update-30089ef7/native-build --parallel 4
+cmake --install build/update-30089ef7/native-build
+python3 scripts/update-shell.py --prepare
+```
+
+Preparation requires a Wayland session and a new `prepared/` directory. It
+compiles all 304 QML files without instantiating the desktop, copies the shell,
+three helpers and private runtime, and records file hashes and dependency
+versions. Installation refuses changed artifacts or dependency versions.
+
+```sh
+python3 scripts/update-shell.py
+python3 scripts/update-shell.py --apply
+```
+
+The installer backs up the current shell, Caelestia configuration and state,
+retains the previous private runtime, and checks drawer IPC after startup. A
+startup failure triggers rollback. It also prints an explicit rollback command.
+The live corner click, screenshot UI, recording, locking and suspend/resume
+still need interaction checks after installation.
+
+# Previous active upstream update — 2026-12-10
 
 The checkout now uses shell `ef5f76563998a05d7a5dd3106975829b06e84af0`,
 26 commits beyond the previous baseline. The shell and runtime selector were

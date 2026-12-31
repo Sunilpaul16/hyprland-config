@@ -1,1 +1,0 @@
-../../../../customisations/shell/integrations/modules/areapicker/Picker.qml

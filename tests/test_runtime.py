@@ -30,3 +30,32 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(env['PATH'].split(':')[:2], [str(root / 'cli/bin'), str(root / 'bin')])
             self.assertEqual(env['QML_IMPORT_PATH'].split(':')[0], str(root / 'qml'))
             self.assertEqual(env['PYTHONPATH'], str(cli))
+
+    def test_native_runtime_replaces_old_library_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'bin').mkdir()
+            (root / 'bin/qs').touch()
+            (root / 'qml/Caelestia/Scheme').mkdir(parents=True)
+            (root / 'qml/Caelestia/Scheme/qmldir').touch()
+            env = runtime.native_environment(root, {
+                'PATH': '/old/bin', 'PYTHONPATH': '/old/python',
+                'QML_IMPORT_PATH': '/old/qml', 'LD_LIBRARY_PATH': '/old/lib',
+            })
+            self.assertNotIn('PYTHONPATH', env)
+            self.assertEqual(env['QML_IMPORT_PATH'], str(root / 'qml'))
+            self.assertEqual(env['LD_LIBRARY_PATH'], str(root / 'qml/Caelestia/lib'))
+            self.assertEqual(env['PATH'].split(':')[0], str(root / 'bin'))
+
+    def test_personal_commands_work_with_cli_two(self):
+        cases = [
+            (['caelestia', 'shell', '-r', '-d'], ['/usr/bin/caelestia', 'shell', 'restart', '-d']),
+            (['caelestia', 'shell', '-d'], ['/usr/bin/caelestia', 'shell', 'start', '-d']),
+            (['caelestia', 'shell', 'drawers', 'toggle', 'utilities'], ['/usr/bin/qs', '-c', 'caelestia', 'ipc', 'call', 'drawers', 'toggle', 'utilities']),
+            (['caelestia', 'wallpaper', '-r'], ['/usr/bin/caelestia', 'wallpaper', 'random']),
+            (['caelestia', 'record', '-r'], ['/usr/bin/caelestia', 'record', 'toggle', 'region']),
+            (['caelestia', 'record'], ['/usr/bin/caelestia', 'record', 'toggle', 'screen']),
+        ]
+        for command, expected in cases:
+            with self.subTest(command=command):
+                self.assertEqual(runtime.system_command(command), expected)

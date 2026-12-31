@@ -1,4 +1,5 @@
 {
-    "shell_commit": "ef5f76563998a05d7a5dd3106975829b06e84af0",
-    "cli_commit": "cd85cd7b543bee784eaaf0bfb9ae2bd39d136ffb"
+    "backend": "native",
+    "shell_commit": "30089ef7a068ed8e810dfe990715fd2bd4a6a44f",
+    "cli_version": "2.0.0"
 }

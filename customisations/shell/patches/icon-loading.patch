@@ -1,0 +1,152 @@
+diff --git a/modules/nexus/pages/AppsPage.qml b/modules/nexus/pages/AppsPage.qml
+--- a/modules/nexus/pages/AppsPage.qml
++++ b/modules/nexus/pages/AppsPage.qml
+@@ -134,7 +134,7 @@
+                         spacing: Tokens.spacing.medium
+ 
+                         IconImage {
+-                            asynchronous: true
++                            asynchronous: false
+                             implicitSize: Math.round(Tokens.font.icon.large.pointSize * 1.8)
+                             source: Quickshell.iconPath(appItem.modelData.icon, "image-missing")
+                         }
+diff --git a/modules/nexus/pages/apps/AppInfo.qml b/modules/nexus/pages/apps/AppInfo.qml
+--- a/modules/nexus/pages/apps/AppInfo.qml
++++ b/modules/nexus/pages/apps/AppInfo.qml
+@@ -47,7 +47,7 @@
+             spacing: Tokens.spacing.large
+ 
+             IconImage {
+-                asynchronous: true
++                asynchronous: false
+                 implicitSize: Math.round(Tokens.font.icon.large.pointSize * 3)
+                 source: Quickshell.iconPath(root.app?.icon, "image-missing")
+             }
+diff --git a/modules/nexus/pages/apps/AllApps.qml b/modules/nexus/pages/apps/AllApps.qml
+--- a/modules/nexus/pages/apps/AllApps.qml
++++ b/modules/nexus/pages/apps/AllApps.qml
+@@ -56,7 +56,7 @@
+                     spacing: Tokens.spacing.medium
+ 
+                     IconImage {
+-                        asynchronous: true
++                        asynchronous: false
+                         implicitSize: Math.round(Tokens.font.icon.large.pointSize * 1.8)
+                         source: Quickshell.iconPath(appItem.modelData.icon, "image-missing")
+                     }
+diff --git a/modules/launcher/items/AppItem.qml b/modules/launcher/items/AppItem.qml
+--- a/modules/launcher/items/AppItem.qml
++++ b/modules/launcher/items/AppItem.qml
+@@ -35,7 +35,7 @@
+         IconImage {
+             id: icon
+ 
+-            asynchronous: true
++            asynchronous: false
+             source: Quickshell.iconPath(root.modelData?.icon, "image-missing")
+             implicitSize: parent.height * 0.8
+ 
+diff --git a/modules/bar/popouts/ActiveWindow.qml b/modules/bar/popouts/ActiveWindow.qml
+--- a/modules/bar/popouts/ActiveWindow.qml
++++ b/modules/bar/popouts/ActiveWindow.qml
+@@ -32,7 +32,7 @@
+             IconImage {
+                 id: icon
+ 
+-                asynchronous: true
++                asynchronous: false
+                 Layout.alignment: Qt.AlignVCenter
+                 implicitSize: details.implicitHeight
+                 source: Icons.getAppIcon(Hypr.activeToplevel?.lastIpcObject.class ?? "", "image-missing")
+diff --git a/modules/bar/popouts/TrayMenu.qml b/modules/bar/popouts/TrayMenu.qml
+--- a/modules/bar/popouts/TrayMenu.qml
++++ b/modules/bar/popouts/TrayMenu.qml
+@@ -131,7 +131,7 @@
+                             active: item.modelData.icon !== ""
+ 
+                             sourceComponent: IconImage {
+-                                asynchronous: true
++                                asynchronous: false
+                                 implicitSize: label.implicitHeight
+ 
+                                 source: item.modelData.icon
+diff --git a/components/effects/ColouredIcon.qml b/components/effects/ColouredIcon.qml
+--- a/components/effects/ColouredIcon.qml
++++ b/components/effects/ColouredIcon.qml
+@@ -9,7 +9,7 @@
+ 
+     required property color colour
+ 
+-    asynchronous: true
++    asynchronous: false
+ 
+     layer.enabled: true
+     layer.effect: Colouriser {
+diff --git a/components/widgets/notifs/NotifActions.qml b/components/widgets/notifs/NotifActions.qml
+--- a/components/widgets/notifs/NotifActions.qml
++++ b/components/widgets/notifs/NotifActions.qml
+@@ -111,7 +111,7 @@
+ 
+                 anchors.centerIn: parent
+                 implicitSize: Math.round(Tokens.font.icon.medium.pointSize * 1.3)
+-                asynchronous: true
++                asynchronous: false
+                 source: Quickshell.iconPath(button.modelData.identifier)
+             }
+         }
+diff --git a/components/widgets/FadeImage.qml b/components/widgets/FadeImage.qml
+--- a/components/widgets/FadeImage.qml
++++ b/components/widgets/FadeImage.qml
+@@ -19,7 +19,7 @@
+         }
+     }
+ 
+-    asynchronous: true
++    asynchronous: !source.toString().startsWith("image://icon/")
+     fillMode: Image.PreserveAspectCrop
+ 
+     sourceSize: {
+diff --git a/components/filedialog/FolderContents.qml b/components/filedialog/FolderContents.qml
+--- a/components/filedialog/FolderContents.qml
++++ b/components/filedialog/FolderContents.qml
+@@ -4,6 +4,7 @@
+ import QtQuick.Layouts
+ import QtCore
+ import Quickshell
++import Quickshell.Widgets
+ import M3Shapes
+ import Caelestia.Components
+ import Caelestia.Config
+@@ -318,6 +319,9 @@
+         Visual {
+             id: icon
+ 
++            property string previewSource
++            readonly property bool themed: previewSource.startsWith("image://icon/")
++
+             anchors.horizontalCenter: parent.horizontalCenter
+             anchors.top: parent.top
+             anchors.topMargin: Tokens.padding.medium
+@@ -325,9 +329,19 @@
+             implicitWidth: Tokens.sizes.fileDialog.itemWidth - Tokens.padding.extraLarge * 2
+             implicitHeight: implicitWidth
+             fillMode: VisualSource.PreserveAspectFit
+-            opacity: !ready ? 0 : item.modelData?.name.startsWith(".") ? 0.5 : 1
+-
+-            Component.onCompleted: source = root.getSource(item.modelData)
++            source: themed ? "" : previewSource
++            opacity: (themed ? themedIcon.status !== Image.Ready : !ready) ? 0 : item.modelData?.name.startsWith(".") ? 0.5 : 1
++
++            Component.onCompleted: previewSource = root.getSource(item.modelData)
++
++            IconImage {
++                id: themedIcon
++
++                anchors.fill: parent
++                source: icon.themed ? icon.previewSource : ""
++                asynchronous: false
++                visible: icon.themed
++            }
+         }
+ 
+         StyledText {

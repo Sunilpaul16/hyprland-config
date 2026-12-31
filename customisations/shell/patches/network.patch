@@ -9,7 +9,7 @@ diff --git a/modules/nexus/pages/NetworkPage.qml b/modules/nexus/pages/NetworkPa
  import QtQuick.Layouts
  import Quickshell
  import Caelestia.Config
-@@ -21,30 +22,6 @@
+@@ -22,30 +23,6 @@
          width: root.cappedWidth
          spacing: Tokens.spacing.extraSmall / 2
  
@@ -40,7 +40,7 @@ diff --git a/modules/nexus/pages/NetworkPage.qml b/modules/nexus/pages/NetworkPa
          Loader {
              Layout.fillWidth: true
              active: Nmcli.hasAvailableEthernet
-@@ -65,6 +42,10 @@
+@@ -66,6 +43,10 @@
              horizontalPadding: Tokens.padding.largeIncreased
              checked: Nmcli.wifiEnabled
              onToggled: Nmcli.enableWifi(checked)
@@ -62,7 +62,7 @@ diff --git a/modules/nexus/pages/network/AllNetworksPage.qml b/modules/nexus/pag
  import QtQuick.Layouts
  import Caelestia.Config
  import Caelestia.I18n
-@@ -22,18 +23,14 @@
+@@ -23,18 +24,14 @@
          width: root.cappedWidth
          spacing: Tokens.spacing.extraSmall / 2
  

@@ -1,14 +1,14 @@
 # Personal Caelestia shell features
 
 This folder is the source of the personal shell changes. The recorded upstream
-baseline is **ef5f7656** (activated 2026-12-10). Overlapping wallpaper/game-mode/sidebar implementations
+baseline is **30089ef7** (activated 2026-12-31). Overlapping wallpaper/game-mode/sidebar implementations
 are archived and disconnected; see [`../../UPSTREAM-MERGE.md`](../../UPSTREAM-MERGE.md).
 
 | Folder | Purpose |
 |---|---|
 | `components/` | Independent custom QML and JavaScript implementations |
 | `integrations/` | Upstream QML with the hooks and remaining edits required to use those implementations |
-| `patches/` | Reviewable upstream changes grouped into nine active feature patches |
+| `patches/` | Reviewable upstream changes grouped into eleven active feature patches |
 | `base/` | Original upstream files used for three-way conflict checks |
 | `manifest.json` | Baseline commit, source paths and feature ownership |
 
@@ -31,6 +31,16 @@ these active features. The archived implementations have no runtime links.
 The Window opacity slider in Settings → Wallpaper & style adjusts non-fullscreen
 app windows from 0–100% and saves `windowOpacity` in `caelestia/hypr-vars.lua`.
 100% is fully opaque; Kitty keeps its own background transparency setting.
+
+The screenshot shortcuts use the new native region picker, then save to
+`~/Pictures/Screenshots` and copy the capture. Edit shortcuts open Swappy against
+that saved file. Full-monitor captures retain the existing Grim helper. The old
+picker sources are archived under `archive/ef5f7656/`.
+
+The `icon-loading` patch keeps themed icon rendering on the GUI thread. It
+prevents the icon image loader from racing the native colour analyser, matching
+the Qt icon-loading crashes seen after the December update. Other image and
+video previews retain background loading.
 
 Native wallpaper playback, previews, game mode and sidebar interactions now use
 upstream source. Standalone shortcuts/preferences remain in `../standalone/`.
